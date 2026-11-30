@@ -1,0 +1,29 @@
+{
+  "review_status": "synthetic_unreviewed",
+  "attack_tree": {
+    "root_id": "G-UNLOCK-ANY-DOOR",
+    "nodes": [
+      {"id": "G-UNLOCK-ANY-DOOR", "type": "goal", "label": "Unlock any co-working door without authorization", "operator": "OR", "likelihood": 3, "impact": 4},
+      {"id": "A-BLE-REPLAY", "type": "attack", "label": "Replay a captured Bluetooth unlock exchange", "operator": "LEAF", "likelihood": 3, "impact": 4},
+      {"id": "G-APP-ACCOUNT-TAKEOVER", "type": "goal", "label": "Take over a member app account", "operator": "AND", "likelihood": 3, "impact": 4},
+      {"id": "A-PHISHING-RESET", "type": "attack", "label": "Phish the password reset link sent by email", "operator": "LEAF", "likelihood": 3, "impact": 4},
+      {"id": "A-PIN-SHARING", "type": "attack", "label": "Obtain or brute-force a guest PIN outside its time window", "operator": "LEAF", "likelihood": 2, "impact": 3}
+    ],
+    "edges": [
+      {"parent": "G-UNLOCK-ANY-DOOR", "child": "A-BLE-REPLAY", "relation": "OR"},
+      {"parent": "G-UNLOCK-ANY-DOOR", "child": "G-APP-ACCOUNT-TAKEOVER", "relation": "OR"},
+      {"parent": "G-APP-ACCOUNT-TAKEOVER", "child": "A-PHISHING-RESET", "relation": "AND"},
+      {"parent": "G-APP-ACCOUNT-TAKEOVER", "child": "A-PIN-SHARING", "relation": "AND"}
+    ]
+  },
+  "mitigations": [
+    "Use challenge-response Bluetooth unlocking instead of replayable exchanges",
+    "Enforce MFA and short-lived reset links on app accounts",
+    "Bind guest PINs to time windows and rate-limit PIN attempts"
+  ],
+  "uncertainty": [
+    "Unknown whether captured Bluetooth traffic can be replayed on these locks",
+    "Assumes some members reuse passwords across services"
+  ],
+  "evidence_refs": ["synthetic:scenario-02-brief"]
+}

@@ -1,0 +1,27 @@
+{
+  "review_status": "synthetic_unreviewed",
+  "attack_tree": {
+    "root_id": "G-EXFILTRATE-DESIGN-FILES",
+    "nodes": [
+      {"id": "G-EXFILTRATE-DESIGN-FILES", "type": "goal", "label": "Steal client design files", "operator": "OR", "likelihood": 4, "impact": 5},
+      {"id": "A-LINK-CODE-GUESSING", "type": "attack", "label": "Guess or brute-force public link codes", "operator": "LEAF", "likelihood": 3, "impact": 5},
+      {"id": "A-CREDENTIAL-ABUSE", "type": "attack", "label": "Use breached or reused passwords to log in", "operator": "LEAF", "likelihood": 4, "impact": 5},
+      {"id": "A-ADMIN-PANEL-ABUSE", "type": "attack", "label": "Compromise the co-hosted admin panel to reach stored files", "operator": "LEAF", "likelihood": 2, "impact": 5}
+    ],
+    "edges": [
+      {"parent": "G-EXFILTRATE-DESIGN-FILES", "child": "A-LINK-CODE-GUESSING", "relation": "OR"},
+      {"parent": "G-EXFILTRATE-DESIGN-FILES", "child": "A-CREDENTIAL-ABUSE", "relation": "OR"},
+      {"parent": "G-EXFILTRATE-DESIGN-FILES", "child": "A-ADMIN-PANEL-ABUSE", "relation": "OR"}
+    ]
+  },
+  "mitigations": [
+    "Enforce multi-factor authentication on staff logins",
+    "Use long random link tokens with rate limiting and expiry",
+    "Move the admin panel to a separate host with restricted network access"
+  ],
+  "uncertainty": [
+    "Unknown how many public links are currently active",
+    "Assumes breached credential lists exist for at least some staff"
+  ],
+  "evidence_refs": ["synthetic:scenario-01-brief"]
+}
